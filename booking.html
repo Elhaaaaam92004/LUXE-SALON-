@@ -1,0 +1,247 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Book an Appointment | LUXE SALON</title>
+
+   <link rel="stylesheet" href="{{ url_for('static', filename='CSS/Style.css') }}">
+    <script src="{{ url_for('static', filename='js/booking.js') }}" defer></script>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header>
+        <nav class="navbar">
+
+            <div class="logo">LUXE SALON</div>
+
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/#services">Services</a></li>
+                <li><a href="/#about">About Us</a></li>
+                <li><a href="/#contact">Contact</a></li>
+            </ul>
+
+            <div class="nav-buttons">
+                <a href="/booking" class="book-btn">Book Appointment</a>
+            </div>
+
+        </nav>
+    </header>
+
+
+    <!-- Booking Introduction -->
+    <section class="booking-hero">
+
+        <p class="subtitle">YOUR BEAUTY EXPERIENCE STARTS HERE</p>
+
+        <h1>Book Your Appointment</h1>
+
+        <p>
+            Choose your preferred service, stylist and appointment time.
+            We look forward to welcoming you!
+        </p>
+
+    </section>
+
+
+    <!-- Booking Form -->
+    <section class="booking-section">
+
+        <div class="booking-container">
+
+            <h2>Appointment Details</h2>
+
+            <p class="booking-description">
+                Fill in your details to schedule your salon visit.
+            </p>
+
+            <form id="bookingForm">
+
+                <!-- Customer Information -->
+                <div class="form-group">
+                    <label for="customerName">Full Name</label>
+
+                    <input
+                        type="text"
+                        id="customerName"
+                        name="customerName"
+                        placeholder="Enter your full name"
+                        required
+                        maxlength="100"
+                    >
+                </div>
+
+
+                <div class="form-group">
+                    <label for="customerEmail">Email Address</label>
+
+                    <input
+                        type="email"
+                        id="customerEmail"
+                        name="customerEmail"
+                        placeholder="Enter your email"
+                        required
+                        maxlength="150"
+                    >
+                </div>
+
+
+                <div class="form-group">
+                    <label for="customerPhone">Phone Number</label>
+
+                    <input
+                        type="tel"
+                        id="customerPhone"
+                        name="customerPhone"
+                        placeholder="e.g. 0712345678"
+                        required
+                        maxlength="20"
+                    >
+                </div>
+
+
+                <!-- Dynamic Service Selection -->
+                <div class="form-group">
+
+                    <label for="service">Select a Service</label>
+
+                    <select id="service" name="service_id" required>
+
+                        <option value="">Choose a service</option>
+
+                        {% for service in services %}
+
+                        <option
+                            value="{{ service.service_id }}"
+                            data-price="{{ service.price }}"
+                            data-duration="{{ service.duration_minutes }}"
+                        >
+                            {{ service.service_name }}
+                        </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                    <div id="serviceDetails"></div>
+
+                </div>
+
+
+                <!-- Dynamic Stylist Selection -->
+                <div class="form-group">
+
+                    <label for="stylist">Choose Your Preferred Stylist</label>
+
+                    <select id="stylist" name="stylist_id" required>
+
+                        <option value="any">Any Available Stylist</option>
+
+                        {% for stylist in stylists %}
+
+                        <option value="{{ stylist.stylist_id }}">
+                            {{ stylist.full_name }}
+                            {% if stylist.specialization %}
+                                - {{ stylist.specialization }}
+                            {% endif %}
+                        </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+
+                <!-- Appointment Date -->
+                <div class="form-group">
+
+                    <label for="appointmentDate">Appointment Date</label>
+
+                    <input
+                        type="date"
+                        id="appointmentDate"
+                        name="appointmentDate"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- Dynamic Appointment Time -->
+                <div class="form-group">
+
+                    <label for="appointmentTime">Available Appointment Times</label>
+
+                    <select
+                        id="appointmentTime"
+                        name="appointmentTime"
+                        required
+                        disabled
+                    >
+
+                        <option value="">Select a service and date first</option>
+
+                    </select>
+
+                    <p id="availabilityMessage">
+                        Available times will appear here.
+                    </p>
+
+                </div>
+
+
+                <!-- Additional Requests -->
+                <div class="form-group">
+
+                    <label for="notes">Additional Requests (Optional)</label>
+
+                    <textarea
+                        id="notes"
+                        name="notes"
+                        rows="4"
+                        maxlength="1000"
+                        placeholder="Tell us about any special requests..."
+                    ></textarea>
+
+                </div>
+
+
+                <!-- Submit -->
+                <button
+                    type="submit"
+                    id="bookingSubmit"
+                    class="primary-btn"
+                >
+                    Confirm Appointment
+                </button>
+
+            </form>
+
+
+            <!-- Booking Feedback -->
+            <div id="bookingMessage" role="status" aria-live="polite"></div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Footer -->
+    <footer id="contact">
+
+        <h2>LUXE SALON</h2>
+
+        <p>Your beauty, our passion.</p>
+
+        <p>&copy; 2026 LUXE SALON. All rights reserved.</p>
+
+    </footer>
+
+</body>
+</html>

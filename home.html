@@ -1,0 +1,126 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>LUXE SALON | Beauty, Style & Confidence</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='CSS/Style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar">
+            <div class="logo">LUXE SALON</div>
+
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+
+            <div class="nav-buttons">
+                <a href="/booking" class="book-btn">Book Appointment</a>
+            </div>
+        </nav>
+    </header>
+
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+
+            <p class="subtitle">WELCOME TO LUXE SALON</p>
+
+            <h1>Beauty, Style & Confidence.</h1>
+
+            <p>
+                Experience professional beauty services
+                designed to make you look and feel your best.
+            </p>
+
+            <a href="#services" class="primary-btn">
+                Explore Our Services
+            </a>
+
+        </div>
+    </section>
+
+
+    <!-- Dynamic Services Section -->
+    <section id="services" class="services">
+
+        <h2>Our Services</h2>
+
+        <p>Explore the treatments we offer.</p>
+
+        <div class="service-container">
+
+            {% for service in services %}
+
+            <div class="service-card">
+
+                <h3>{{ service.service_name }}</h3>
+
+                <p>{{ service.description }}</p>
+
+                <p>
+                    <strong>
+                        KES {{ "{:,.0f}".format(service.price) }}
+                    </strong>
+                </p>
+
+                <p>
+                    {{ service.duration_minutes }} minutes
+                </p>
+
+                <a href="/booking" class="primary-btn">
+                    Book This Service
+                </a>
+
+            </div>
+
+            {% else %}
+
+            <p>Our services are currently being updated.</p>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+
+    <!-- About Section -->
+    <section id="about" class="about">
+
+        <h2>About LUXE SALON</h2>
+
+        <p>
+            We are dedicated to providing quality beauty services
+            in a welcoming and comfortable environment.
+            Our goal is to make every customer experience special.
+        </p>
+
+    </section>
+
+
+    <!-- Contact Section -->
+    <footer id="contact">
+
+        <h2>LUXE SALON</h2>
+
+        <p>Your beauty, our passion.</p>
+
+        <p>We look forward to welcoming you.</p>
+
+        <p>&copy; 2026 LUXE SALON. All rights reserved.</p>
+
+    </footer>
+
+</body>
+</html>

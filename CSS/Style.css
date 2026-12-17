@@ -1,0 +1,514 @@
+
+/* ==========================================
+   LUMIERE SALON
+   Dark Purple + Botanical Sage Theme
+========================================== */
+
+/* 1. COLOUR PALETTE */
+
+:root {
+    --deep-purple: #443653;
+    --dark-sage: #83b67a;
+    --soft-purple: #BFAED0;
+    --light-lilac: #E9E1EF;
+    --matcha-green: #A8B69A;
+    --warm-beige: #F0E2CA;
+    --cream: #FAF7F2;
+    --white: #FFFFFF;
+    --text: #F4EDF5;
+    --muted-text: #D6CBDD;
+}
+
+/* 2. GENERAL STYLING */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: var(--deep-purple);
+    color: var(--text);
+    line-height: 1.7;
+}
+
+a {
+    transition: all 0.3s ease;
+}
+
+/* 3. NAVIGATION BAR */
+
+header {
+    background-color: var(--deep-purple);
+    padding: 20px 7%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 3px 18px rgba(0, 0, 0, 0.12);
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    color: var(--cream);
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text);
+    font-size: 14px;
+}
+
+.nav-links a:hover {
+    color: var(--soft-purple);
+}
+
+.nav-buttons {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.login-btn {
+    text-decoration: none;
+    color: var(--cream);
+}
+
+.login-btn:hover {
+    color: var(--matcha-green);
+}
+
+/* 4. BUTTONS */
+
+.book-btn,
+.primary-btn {
+    display: inline-block;
+    background-color: var(--matcha-green);
+    color: #293527;
+    padding: 12px 24px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    border: 1px solid transparent;
+}
+
+.book-btn:hover,
+.primary-btn:hover {
+    background-color: var(--warm-beige);
+    color: var(--deep-purple);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+}
+
+/* 5. HERO SECTION */
+
+.hero {
+    min-height: 560px;
+    display: flex;
+    align-items: center;
+    padding: 90px 10%;
+
+    background: linear-gradient(
+        120deg,
+        #443653 0%,
+        #4A5948 55%,
+        #52634F 100%
+    );
+
+    color: var(--white);
+}
+
+.hero-content {
+    max-width: 620px;
+}
+
+.subtitle {
+    color: var(--matcha-green);
+    letter-spacing: 3px;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: 56px;
+    line-height: 1.2;
+    margin-bottom: 22px;
+    color: var(--cream);
+}
+
+.hero-content p {
+    margin-bottom: 28px;
+    font-size: 16px;
+    color: var(--muted-text);
+}
+
+/* 6. SERVICES SECTION */
+
+.services {
+    padding: 90px 8%;
+    text-align: center;
+    background-color: var(--deep-purple);
+}
+
+.services h2,
+.about h2 {
+    color: var(--cream);
+    font-size: 34px;
+    margin-bottom: 12px;
+}
+
+.services > p {
+    color: var(--muted-text);
+    margin-bottom: 42px;
+}
+
+.service-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+.service-card {
+    background-color: #574665;
+    padding: 38px 25px;
+    border-radius: 12px;
+    width: 280px;
+    border: 1px solid rgba(191, 174, 208, 0.18);
+    transition: all 0.3s ease;
+}
+
+.service-card:hover {
+    background-color: var(--dark-sage);
+    transform: translateY(-7px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+}
+
+.service-card h3 {
+    color: var(--matcha-green);
+    margin-bottom: 13px;
+    font-size: 20px;
+}
+
+.service-card p {
+    color: var(--muted-text);
+    font-size: 14px;
+}
+
+/* 7. ABOUT SECTION */
+
+.about {
+    background: linear-gradient(
+        120deg,
+        var(--dark-sage),
+        #465340
+    );
+
+    padding: 85px 12%;
+    text-align: center;
+}
+
+.about h2 {
+    color: var(--cream);
+}
+
+.about p {
+    max-width: 750px;
+    margin: 18px auto 0;
+    color: #E5EBDD;
+}
+
+/* 8. FOOTER */
+
+footer {
+    background-color: #30263B;
+    color: var(--cream);
+    text-align: center;
+    padding: 50px 20px;
+}
+
+footer h2 {
+    margin-bottom: 12px;
+    color: var(--matcha-green);
+}
+
+footer p {
+    margin: 8px 0;
+    color: var(--muted-text);
+    font-size: 14px;
+}
+
+/* 9. RESPONSIVE DESIGN */
+
+@media (max-width: 900px) {
+
+    .navbar {
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .nav-links {
+        gap: 18px;
+    }
+}
+
+@media (max-width: 768px) {
+
+    .navbar {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .nav-buttons {
+        justify-content: center;
+    }
+
+    .hero {
+        min-height: 430px;
+        padding: 65px 7%;
+    }
+
+    .hero h1 {
+        font-size: 39px;
+    }
+
+    .services {
+        padding: 65px 6%;
+    }
+
+    .service-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .service-card {
+        width: 100%;
+        max-width: 350px;
+    }
+}
+
+/* =====================================
+   BOOKING PAGE
+===================================== */
+
+.booking-hero {
+    min-height: 300px;
+    padding: 85px 20px 65px;
+    text-align: center;
+    background: linear-gradient(
+        120deg,
+        #443653,
+        #52634F
+    );
+    color: #F4EDF5;
+}
+
+.booking-hero .subtitle {
+    color: #BFAED0;
+    font-size: 13px;
+    letter-spacing: 3px;
+    font-weight: 600;
+    margin-bottom: 18px;
+}
+
+.booking-hero h1 {
+    font-size: 42px;
+    margin-bottom: 18px;
+    color: #FAF7F2;
+}
+
+.booking-hero p:last-child {
+    max-width: 600px;
+    margin: 0 auto;
+    color: #E9E1EF;
+    line-height: 1.7;
+}
+
+
+/* Booking section background */
+
+.booking-section {
+    padding: 75px 20px;
+    background: linear-gradient(
+        135deg,
+        #443653,
+        #3D4D42
+    );
+}
+
+
+/* Booking form container */
+
+.booking-container {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 45px;
+    background: #574665;
+    border: 1px solid rgba(233, 225, 239, 0.15);
+    border-radius: 18px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+}
+
+.booking-container h2 {
+    color: #FAF7F2;
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.booking-description {
+    color: #D6CBDD;
+    margin-bottom: 35px;
+    line-height: 1.6;
+}
+
+
+/* Form groups */
+
+.form-group {
+    margin-bottom: 24px;
+}
+
+.form-group label {
+    display: block;
+    color: #F4EDF5;
+    font-weight: 600;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+
+/* Inputs, dropdowns and text areas */
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid rgba(233, 225, 239, 0.25);
+    border-radius: 9px;
+    background: #443653;
+    color: #FAF7F2;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: 0.3s ease;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #BFAED0;
+}
+
+.form-group select option {
+    background: #443653;
+    color: #FAF7F2;
+}
+
+
+/* Input focus effect */
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #A8B69A;
+    box-shadow: 0 0 0 3px rgba(168, 182, 154, 0.15);
+}
+
+
+/* Text area */
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 110px;
+}
+
+
+/* Submit button */
+
+.booking-container .primary-btn {
+    display: block;
+    width: 100%;
+    border: none;
+    cursor: pointer;
+    text-align: center;
+    padding: 16px;
+    border-radius: 9px;
+    background: #A8B69A;
+    color: #30263B;
+    font-size: 15px;
+    font-weight: 700;
+    transition: 0.3s ease;
+}
+
+.booking-container .primary-btn:hover {
+    background: #F0E2CA;
+    color: #443653;
+    transform: translateY(-2px);
+}
+
+
+/* Booking feedback message */
+
+#bookingMessage {
+    margin-top: 20px;
+    text-align: center;
+    color: #A8B69A;
+    font-weight: 600;
+}
+
+
+/* Booking page footer */
+
+body:has(.booking-section) footer {
+    background: #30263B;
+    color: #F4EDF5;
+    text-align: center;
+    padding: 40px 20px;
+}
+
+
+/* Responsive design */
+
+@media (max-width: 768px) {
+
+    .booking-hero {
+        padding: 65px 20px;
+    }
+
+    .booking-hero h1 {
+        font-size: 32px;
+    }
+
+    .booking-container {
+        padding: 28px 20px;
+    }
+
+    .booking-section {
+        padding: 45px 15px;
+    }
+
+}
